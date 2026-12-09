@@ -22,6 +22,9 @@ public class Event {
     @Enumerated(EnumType.STRING)
     private EventType eventType;
 
+    @Column(columnDefinition = "TEXT")
+    private String payload;
+
     @JoinColumn(name = "endpoint_id")
     @ManyToOne
     private Endpoint endpoint;
