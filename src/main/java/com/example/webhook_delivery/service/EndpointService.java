@@ -37,6 +37,7 @@ public class EndpointService {
     public static class EndpointResponse {
         private Long id;
         private String url;
+        private String secret;
         private Long userId;
         private boolean active;
         private List<EventType> eventTypes;
@@ -62,7 +63,7 @@ public class EndpointService {
         Endpoint saved = endpointRepository.save(endpoint);
         List<EventType> savedTypes = saveSubscriptions(saved, request.getEventTypes());
 
-        return new EndpointResponse(saved.getId(), saved.getUrl(), user.getId(), saved.isActive(), savedTypes);
+        return new EndpointResponse(saved.getId(), saved.getUrl(), saved.getSecret(), user.getId(), saved.isActive(), savedTypes);
     }
 
     @Transactional(readOnly = true)
@@ -84,7 +85,7 @@ public class EndpointService {
                 .map(EventSubscription::getEventType)
                 .toList();
 
-        return new EndpointResponse(endpoint.getId(), endpoint.getUrl(), userId, endpoint.isActive(), eventTypes);
+        return new EndpointResponse(endpoint.getId(), endpoint.getUrl(), endpoint.getSecret(), userId, endpoint.isActive(), eventTypes);
     }
 
     @Transactional
@@ -116,7 +117,7 @@ public class EndpointService {
                     .toList();
         }
 
-        return new EndpointResponse(saved.getId(), saved.getUrl(), userId, saved.isActive(), eventTypes);
+        return new EndpointResponse(saved.getId(), saved.getUrl(), saved.getSecret(), userId, saved.isActive(), eventTypes);
     }
 
     @Transactional
@@ -189,6 +190,7 @@ public class EndpointService {
                 .map(endpoint -> new EndpointResponse(
                         endpoint.getId(),
                         endpoint.getUrl(),
+                        endpoint.getSecret(),
                         userId,
                         endpoint.isActive(),
                         typesByEndpointId.getOrDefault(endpoint.getId(), Collections.emptyList())

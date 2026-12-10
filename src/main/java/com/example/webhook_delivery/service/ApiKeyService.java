@@ -31,7 +31,7 @@ public class ApiKeyService {
     private final ApiKeyRepository apiKeyRepository;
     private final UserRepository userRepository;
 
-    public record ApiKeyResponse(Long id, String keyPrefix, String rawKey, LocalDateTime createdAt) {
+    public record ApiKeyResponse(Long id, String keyPrefix, String rawKey, boolean revoked, LocalDateTime createdAt) {
     }
 
     private record GeneratedKey(String rawKey, String prefix, String hash) {
@@ -95,7 +95,7 @@ public class ApiKeyService {
     }
 
     private ApiKeyResponse toResponse(ApiKey apiKey, String rawKey) {
-        return new ApiKeyResponse(apiKey.getId(), apiKey.getKeyPrefix(), rawKey, apiKey.getCreatedAt());
+        return new ApiKeyResponse(apiKey.getId(), apiKey.getKeyPrefix(), rawKey, apiKey.isRevoked(), apiKey.getCreatedAt());
     }
 
     @Transactional(readOnly = true)

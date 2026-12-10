@@ -1,0 +1,6 @@
+target/
+frontend/
+.idea/
+.git/
+*.iml
+src/main/resources/application-local.properties

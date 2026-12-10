@@ -5,6 +5,8 @@ import com.example.Webhook_delivery.dto.request.SignupRequest;
 import com.example.Webhook_delivery.entity.User;
 import com.example.Webhook_delivery.repository.UserRepository;
 import com.example.Webhook_delivery.security.JwtService;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -20,14 +22,24 @@ public class AuthenticationService {
     private final BCryptPasswordEncoder passwordEncoder;
     private final JwtService jwtService;
 
-    public String login(LoginRequest loginRequest) {
+    @Getter
+    @AllArgsConstructor
+    public static class LoginResponse {
+        private String token;
+        private Long userId;
+        private String name;
+        private String email;
+    }
+
+    public LoginResponse login(LoginRequest loginRequest) {
         String email = normalizeEmail(loginRequest.getEmail());
 
         User user = userRepository.findByEmail(email)
                 .filter(u -> passwordEncoder.matches(loginRequest.getPassword(), u.getPassword()))
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password"));
 
-        return jwtService.generateToken(user.getEmail());
+        String token = jwtService.generateToken(user.getEmail());
+        return new LoginResponse(token, user.getId(), user.getName(), user.getEmail());
     }
 
     private String normalizeEmail(String email) {

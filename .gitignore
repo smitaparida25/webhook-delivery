@@ -32,4 +32,7 @@ build/
 ### VS Code ###
 .vscode/
 
+frontend/node_modules/
+frontend/dist/
+
 src/main/resources/application-local.properties
